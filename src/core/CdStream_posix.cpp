@@ -60,7 +60,7 @@ re3_sem_close(sem_t* sem)
 	free(sem);
 }
 
-#elif !defined(ANDROID)
+#elifndef ANDROID
 
 #define RE3_SEM_OPEN re3_sem_open
 sem_t*
@@ -238,7 +238,7 @@ CdStreamInit(int32 numChannels)
     debug("%s\n", imgPath);
 
     if((statvfs(imgPath, &fsInfo)) < 0)
-#elif !defined(ANDROID)
+#elifndef ANDROID
     if((statvfs("models/gta3.img", &fsInfo)) < 0)
 #endif
 	{

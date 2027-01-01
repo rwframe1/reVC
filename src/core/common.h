@@ -345,7 +345,7 @@ void re3_usererror(const char *format, ...);
 #define DEBUGBREAK() __debugbreak();
 
 // Switch to enable development messages.
-#if 0
+#if 1
 #define DEV(f, ...)
 #else
 #define DEV(f, ...)   re3_debug("[DEV]: " f, ## __VA_ARGS__)
